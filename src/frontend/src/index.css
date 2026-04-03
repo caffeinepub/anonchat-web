@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "GeneralSans";
+  src: url("/assets/fonts/GeneralSans.woff2") format("woff2");
+  font-weight: 200 700;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "BricolageGrotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Dark theme - AnonChat cyber aesthetic */
+    --background: 0.181 0.01 255.7;
+    --foreground: 0.945 0.01 261.8;
+    --card: 0.242 0.017 259.8;
+    --card-foreground: 0.945 0.01 261.8;
+    --popover: 0.268 0.024 264;
+    --popover-foreground: 0.945 0.01 261.8;
+    --primary: 0.562 0.25 282.5;
+    --primary-foreground: 0.98 0 0;
+    --secondary: 0.268 0.024 264;
+    --secondary-foreground: 0.945 0.01 261.8;
+    --muted: 0.288 0.024 261.1;
+    --muted-foreground: 0.624 0.024 259.2;
+    --accent: 0.597 0.23 285.5;
+    --accent-foreground: 0.98 0 0;
+    --destructive: 0.645 0.169 23.1;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.324 0.027 261.6;
+    --input: 0.288 0.024 261.1;
+    --ring: 0.597 0.23 285.5;
+
+    /* Custom AnonChat tokens */
+    --anon-bg: 0.181 0.01 255.7;
+    --anon-bg2: 0.215 0.014 253.1;
+    --anon-card: 0.242 0.017 259.8;
+    --anon-card2: 0.268 0.024 264;
+    --anon-card3: 0.288 0.024 261.1;
+    --anon-border: 0.324 0.027 261.6;
+    --anon-text: 0.945 0.01 261.8;
+    --anon-text-muted: 0.755 0.023 259.2;
+    --anon-text-dim: 0.624 0.024 259.2;
+    --anon-purple: 0.562 0.25 282.5;
+    --anon-blue: 0.627 0.2 266.1;
+    --anon-online: 0.801 0.194 151.2;
+    --anon-danger: 0.645 0.169 23.1;
+    --anon-warning: 0.834 0.141 85.4;
+    --anon-bubble-other: 0.311 0.022 259.4;
+    --anon-bubble-me: 0.349 0.045 290.9;
+
+    --chart-1: 0.597 0.23 285.5;
+    --chart-2: 0.627 0.2 266.1;
+    --chart-3: 0.801 0.194 151.2;
+    --chart-4: 0.834 0.141 85.4;
+    --chart-5: 0.645 0.169 23.1;
+    --sidebar: 0.242 0.017 259.8;
+    --sidebar-foreground: 0.945 0.01 261.8;
+    --sidebar-primary: 0.562 0.25 282.5;
+    --sidebar-primary-foreground: 0.98 0 0;
+    --sidebar-accent: 0.268 0.024 264;
+    --sidebar-accent-foreground: 0.945 0.01 261.8;
+    --sidebar-border: 0.324 0.027 261.6;
+    --sidebar-ring: 0.597 0.23 285.5;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans;
+    font-family: "GeneralSans", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: oklch(var(--anon-card));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: oklch(var(--anon-border));
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(var(--anon-text-dim));
+  }
+}
+
+@layer utilities {
+  .anon-gradient-bg {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--anon-bg)) 0%,
+      oklch(var(--anon-bg2)) 100%
+    );
+  }
+
+  .anon-cta-btn {
+    background: linear-gradient(
+      135deg,
+      oklch(var(--anon-purple)) 0%,
+      oklch(var(--anon-blue)) 100%
+    );
+    box-shadow: 0 0 24px oklch(var(--anon-purple) / 0.4), 0 4px 16px
+      oklch(var(--anon-purple) / 0.3);
+  }
+
+  .anon-cta-btn:hover {
+    box-shadow: 0 0 40px oklch(var(--anon-purple) / 0.6), 0 8px 24px
+      oklch(var(--anon-purple) / 0.4);
+    transform: translateY(-1px);
+  }
+
+  .glass-card {
+    background: oklch(var(--anon-card) / 0.8);
+    border: 1px solid oklch(var(--anon-border) / 0.6);
+    backdrop-filter: blur(12px);
+  }
+
+  .anon-input {
+    background: oklch(var(--anon-card3));
+    border: 1px solid oklch(var(--anon-border));
+    color: oklch(var(--anon-text));
+  }
+
+  .anon-input:focus {
+    border-color: oklch(var(--anon-purple));
+    outline: none;
+    box-shadow: 0 0 0 2px oklch(var(--anon-purple) / 0.2);
+  }
+
+  .pill-active {
+    background: oklch(var(--anon-purple) / 0.2);
+    border: 1px solid oklch(var(--anon-purple) / 0.5);
+    color: oklch(var(--anon-text));
+  }
+
+  .pill-inactive {
+    background: transparent;
+    border: 1px solid oklch(var(--anon-border));
+    color: oklch(var(--anon-text-muted));
+  }
+
+  .bubble-me {
+    background: oklch(var(--anon-bubble-me));
+    border: 1px solid oklch(var(--anon-purple) / 0.2);
+  }
+
+  .bubble-other {
+    background: oklch(var(--anon-bubble-other));
+    border: 1px solid oklch(var(--anon-border) / 0.5);
+  }
+
+  .dot-pulse::after {
+    content: "";
+    animation: dotpulse 1.4s infinite;
+  }
+
+  @keyframes dotpulse {
+    0%,
+    20% {
+      content: ".";
+    }
+    40% {
+      content: "..";
+    }
+    60%,
+    100% {
+      content: "...";
+    }
+  }
+
+  @keyframes searching-pulse {
+    0%,
+    100% {
+      opacity: 1;
+    }
+    50% {
+      opacity: 0.5;
+    }
+  }
+
+  .searching-pulse {
+    animation: searching-pulse 1.5s ease-in-out infinite;
+  }
+}
